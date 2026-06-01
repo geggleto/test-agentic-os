@@ -1,0 +1,29 @@
+[package]
+name = "blockchain-api"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "blockchain-api"
+path = "src/main.rs"
+
+[dependencies]
+axum = { version = "0.7", features = ["macros"] }
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sqlx = { version = "0.7", features = ["postgres", "runtime-tokio-native-tls", "uuid", "migrate"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+lapin = "2"
+k256 = { version = "0.13", features = ["ecdsa"] }
+hex = "0.4"
+sha2 = "0.10"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tower = "0.4"
+tower-http = { version = "0.5", features = ["trace"] }
+anyhow = "1"
+thiserror = "1"
+futures-lite = "2"
+async-trait = "0.1"
+dotenvy = "0.15"
